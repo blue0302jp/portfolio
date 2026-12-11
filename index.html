@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>小林 直樹 | ポートフォリオ</title>
+<meta name="description" content="小林直樹のポートフォリオ。AI研究、ゲーム制作、技術経験を紹介します。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="site-name" href="#top">Naoki Kobayashi</a>
+    <nav aria-label="サイト内ナビゲーション">
+      <a href="#about">自己紹介</a>
+      <a href="#works">制作物</a>
+      <a href="#research">研究</a>
+      <a href="#skills">スキル</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="shell">
+  <section class="intro" id="about" aria-labelledby="about-title">
+    <p class="eyebrow">PORTFOLIO</p>
+    <h1 id="about-title">小林 直樹</h1>
+    <p class="affiliation">名城大学大学院 情報工学研究科 情報工学専攻<br>修士1年（2028年3月修了見込）</p>
+    <p>大学・大学院では画像認識AIの判断過程の分析やモデルの改善に取り組んでいます。小学生向けMinecraftプログラミング教室では講師仲間とゲームを制作してきました。AIの信頼性を高める技術と、AIを活用したものづくりに関心があります。</p>
+    <p class="profile-links"><a href="https://github.com/blue0302jp">GitHub ↗</a></p>
+  </section>
+  <section id="works" class="section" aria-labelledby="works-title">
+    <div class="section-heading"><span class="eyebrow">01 / WORKS</span><h2 id="works-title">制作物</h2></div>
+    <article class="project" id="hackathon">
+      <p class="tag">生成AIゲームハッカソン・チーム制作</p>
+      <h3>その道、読まれてます！</h3>
+      <dl class="facts">
+        <dt>制作期間</dt><dd>3日間</dd>
+        <dt>担当</dt><dd>キャラクター・ギミックの3Dモデルとアニメーション制作</dd>
+        <dt>チームの開発環境</dt><dd>Python / FastAPI / JavaScript / Azure OpenAI</dd>
+      </dl>
+      <p>同じコースを5周する2Dアクションゲーム。1周クリアするごとに生成AIが直前のプレイを分析し、次の周回に敵やギミックを追加します。移動経路や操作、死亡記録を基に配置を提案し、自動テストプレイでクリアの可否を確認する仕組みをチームで実装しました。</p>
+      <div class="gallery two">
+        <figure><a href="spring-first.webp"><img src="spring-first.webp" alt="春ステージの1周目。敵や障害物が少ない状態" width="1600" height="900"></a><figcaption>1周目：初期配置</figcaption></figure>
+        <figure><a href="spring-last.webp"><img src="spring-last.webp" alt="春ステージの5周目。敵や障害物が追加された状態" width="1600" height="900"></a><figcaption>5周目：AIが敵や障害物を追加</figcaption></figure>
+      </div>
+      <h4>3Dモデル・アニメーション制作</h4>
+      <figure class="models"><a href="models.webp"><img src="models.webp" alt="主人公、敵キャラクター、回転ギミックの3Dモデル" loading="lazy"></a><figcaption class="model-labels"><span>主人公（春）</span><span>敵キャラクター</span><span>回転ギミック</span></figcaption></figure>
+      <p>GPTと画像・3Dアセット生成ツールを連携させ、デザイン案からモデル化、アニメーションまで生成しました。まず画像でデザイン案を出してメンバーの意見を取り入れ、方向性が決まってから3Dモデルを生成。共通のテイストをプロンプトに明記して敵キャラクターをまとめて生成するなど、世界観を統一する工夫を行いました。</p>
+      <h4>チーム制作での工夫</h4>
+      <ul>
+        <li>参考にしたゲームを共有して遊び方の認識をそろえ、2D・3Dの両方を簡易的に試作して制作方針を決定。</li>
+        <li>複数のPCで生成AIを使い並行開発するため、詳細な仕様書を各メンバーとAIで共有。変更時に仕様書も更新し、認識のずれを防止した。</li>
+      </ul>
+    </article>
+    <article class="project" id="minecraft">
+      <p class="tag">プログラミング教室・チーム制作</p>
+      <h3>Minecraft レースゲーム</h3>
+      <dl class="facts">
+        <dt>制作期間・体制</dt><dd>2年以上のゲーム制作活動・講師仲間3人</dd>
+        <dt>担当</dt><dd>企画提案、主にプログラミングと実装</dd>
+        <dt>使用技術</dt><dd>Minecraft Bedrock Script API / JavaScript / JSON / Blockbench</dd>
+      </dl>
+      <p>複数人でコースを周回して順位を競うゲームです。アイテムで相手を妨害したり自分を強化したりしながらゴールを目指します。</p>
+      <div class="gallery two">
+        <figure><a href="race-outdoor.webp"><img src="race-outdoor.webp" alt="屋外コースでアイテムを使うレース中の画面" loading="lazy"></a></figure>
+        <figure><a href="race-indoor.webp"><img src="race-indoor.webp" alt="屋内コースで複数のプレイヤーが競う画面" loading="lazy"></a></figure>
+      </div>
+      <h4>制作の目的</h4>
+      <p>教室の生徒にプログラミングで楽しいゲームを作れることを実感してほしいと考え、ゲーム制作を提案しました。</p>
+      <h4>開発・改善した内容</h4>
+      <ul>
+        <li>参加受付、周回、順位、進行管理などのゲームロジックを実装。</li>
+        <li>操作を単純化し、操作経験による差がつきにくいようアイテムによる逆転の仕組みを取り入れた。</li>
+        <li>生成AIで実装案を検討し、公式リファレンスと照合してテストプレイで動作を確認。</li>
+      </ul>
+      <h4>成果</h4>
+      <p>生徒と一緒に遊び反応や感想を基に改善を重ねた結果、ゲームの仕組みへの質問や自ら課題に取り組む姿が増えました。</p>
+      <p class="links"><a href="https://github.com/blue0302jp/minecraft-bedrock-minigame">ソースコード（GitHub） ↗</a><a href="https://drive.google.com/drive/folders/1C-vF9JLkBv2B_x8W0t34biOJ1zCfpkS8?usp=drive_link">プレイ動画（Google Drive） ↗</a></p>
+    </article>
+  </section>
+  <section id="research" class="section" aria-labelledby="research-title">
+    <div class="section-heading"><span class="eyebrow">02 / RESEARCH</span><h2 id="research-title">研究</h2></div>
+    <article class="research-item">
+      <p class="tag">学部研究</p>
+      <h3>Grad-CAM++による背景ペナルティを用いた画像分類モデルの改善</h3>
+      <p>画像分類AIが認識対象ではなく背景の特徴に頼って判断する問題に取り組みました。Grad-CAM++で背景への注目度を数値化して学習時に背景への注目を抑える手法を提案しました。学習の進行に合わせて抑制の強さを調整し、認識精度をほぼ維持しながら背景への注目を低減できました。</p>
+      <p class="tech">Python / PyTorch / ResNet-18 / Grad-CAM++</p>
+      <p><a href="https://drive.google.com/drive/u/0/folders/1jrLhx27VrCpxOU6Xvl_64JGuh6ZWriKe">卒業論文・発表資料（Google Drive） ↗</a></p>
+    </article>
+    <article class="research-item">
+      <p class="tag">大学院研究・進行中</p>
+      <h3>機械論的解釈可能性のVision Transformerへの適用</h3>
+      <p>自然言語モデルで研究が進む機械論的解釈可能性の手法を画像認識AIに応用し、モデルが判断に至る過程を明らかにすることを目指しています。現在は関連論文の調査と既存手法の実装・検証を進めています。</p>
+      <p class="tech">Python / PyTorch / TransformerLens / Vision Transformer</p>
+    </article>
+  </section>
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="section-heading"><span class="eyebrow">03 / SKILLS</span><h2 id="skills-title">スキル・資格</h2></div>
+    <dl class="skill-list">
+      <dt>Python / PyTorch</dt><dd>画像分類モデルの学習・評価・分析、研究手法の実装</dd>
+      <dt>JavaScript / JSON</dt><dd>Minecraft Bedrock Script APIを用いたゲーム制作</dd>
+      <dt>Git / GitHub</dt><dd>ゲーム制作のソースコード管理</dd>
+      <dt>生成AI</dt><dd>実装案の検討、画像・3Dモデル・アニメーション生成、チーム開発への活用</dd>
+    </dl>
+    <h3 class="qualification-title">資格</h3>
+    <ul class="qualifications"><li>JDLA E資格（2026年2月取得）</li><li>TOEIC L&amp;R 815点</li></ul>
+  </section>
+</main>
+<footer class="shell footer"><small>Naoki Kobayashi</small><a href="#top">ページ上部へ ↑</a></footer>
+</body>
+</html>
