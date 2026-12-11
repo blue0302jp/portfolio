@@ -90,14 +90,9 @@
   <section id="research" class="section" aria-labelledby="research-title">
     <div class="section-heading"><span class="eyebrow">02 / RESEARCH</span><h2 id="research-title">研究</h2></div>
     <article class="research-item" id="undergraduate-research">
-      <p class="tag">学部研究・2025年度卒業研究（完了）</p>
+      <p class="tag">学部研究・2025年度</p>
       <h3>Grad-CAM++による背景ペナルティを用いた画像分類モデルの改善</h3>
-      <p><strong>分類精度を維持しながら、画像分類AIの背景への過度な注目を抑える学習方法を提案・実装しました。</strong></p>
-      <dl class="facts">
-        <dt>使用技術</dt><dd>Python / PyTorch / ResNet-18 / Grad-CAM++</dd>
-        <dt>担当</dt><dd>先行研究の調査、指標・学習方法の検討、実装、比較実験、統計的評価、卒業論文執筆</dd>
-        <dt>実験規模</dt><dd>RIVAL10（10クラス、学習789枚・テスト197枚）、3条件 × 乱数シード10通り</dd>
-      </dl>
+      <p><strong>画像分類AIが背景に依存して判断する問題に対し、背景への過度な注目を抑える学習方法を考案・実装しました。</strong></p>
       <h4>背景・解決したい課題</h4>
       <p>画像分類AIは高い精度を実現していますが、例えば犬を認識する際に犬の形ではなく芝生などの背景を手掛かりにすることがあります。このような判断では、背景が変わった画像に対して誤認識する可能性があり、精度だけではモデルが適切に判断しているか分かりません。</p>
       <p>先行研究には、可視化された注目領域を物体の領域に近づける手法がありました。一方、背景への注目の大きさを直接評価・抑制する設計ではなかったため、背景への注目に着目した学習方法を検討しました。</p>
@@ -109,29 +104,17 @@
       </ol>
       <h4>試行錯誤・工夫した点</h4>
       <p>背景ペナルティを一定の強さで与えたモデルでは、背景への注目は減ったものの、分類精度も低下しました。背景には分類に有用な情報も含まれる可能性があるため、単純に抑制を強めるのではなく、精度と背景注目度の両方を考える必要があると判断しました。</p>
-      <p>そこで、学習前半に背景ペナルティの重みを徐々に減らし、後半では通常の分類損失のみで学習するダウンスケジューリングを導入しました。初期値0.5から線形に減少させ、15エポックのうち9エポック目で0にする設定で効果を検証しました。</p>
-      <h4>検証方法と実験結果</h4>
-      <p>ImageNetで事前学習済みのResNet-18を用い、通常学習・固定ペナルティ・提案手法の3条件を比較しました。偶然の結果に左右されないよう条件ごとに乱数シードを10通り変更して学習し、テストデータで分類精度と背景注目度を評価しました。</p>
-      <dl class="facts" aria-label="実験結果の比較">
-        <dt>通常学習</dt><dd>分類精度 約95.8% ／ 背景注目度 約0.42</dd>
-        <dt>固定ペナルティ</dt><dd>分類精度 約92.1% ／ 背景注目度 約0.33</dd>
-        <dt>提案手法</dt><dd><strong>分類精度 約95.5% ／ 背景注目度 約0.38</strong></dd>
-      </dl>
-      <p class="tech">数値は卒業論文の実験結果グラフから読み取った概数。背景注目度は小さいほど背景への注目の割合が少ないことを表します。</p>
-      <p>統計検定では、提案手法の背景注目度は通常学習と比較して有意に低下し、分類精度については約1.5%を許容誤差とした同等性検定で実用上同程度であることを確認しました。</p>
-      <h4>成果と残された課題</h4>
-      <p>背景注目の抑制と分類精度の維持を両立できました。ただし、分類精度自体の向上や、背景が変化した未知の画像に対する汎化性能の改善まで実証したわけではありません。先行手法との同一条件での比較や、ペナルティの重み・スケジューリングの最適化が今後の課題です。</p>
+      <p>そこで、学習前半に背景ペナルティの重みを徐々に減らし、後半では通常の分類損失のみで学習するダウンスケジューリングを導入しました。</p>
+      <h4>検証と得られた成果</h4>
+      <p>通常学習、固定ペナルティ、提案手法を比較し、乱数シードを変えて複数回学習を行いました。分類精度と背景注目度の両面から統計的に評価した結果、提案手法では通常学習と同程度の分類精度を維持しながら、背景注目度を有意に低減できることを確認しました。</p>
+      <p>分類精度そのものの向上には至らなかったため、背景への注目の抑制と認識性能の両立に向けて、さらに検討の余地が残りました。</p>
       <p>この研究を通じ、期待した結果が得られないときに原因を考え、手法を見直すこと、また、一つの指標だけでなく複数の指標を用いて改善効果を評価することの重要性を学びました。</p>
       <p class="links"><a href="https://drive.google.com/drive/u/0/folders/1jrLhx27VrCpxOU6Xvl_64JGuh6ZWriKe">卒業論文・発表資料（Google Drive） ↗</a></p>
     </article>
     <article class="research-item" id="graduate-research">
-      <p class="tag">大学院研究・2026年度〜（進行中）</p>
+      <p class="tag">大学院研究・2026年度〜</p>
       <h3>機械論的解釈可能性のVision Transformerへの適用</h3>
       <p><strong>画像認識AIがどのような情報処理を経て判断に至るのかを、モデル内部の計算に着目して明らかにすることを目指しています。</strong></p>
-      <dl class="facts">
-        <dt>使用技術</dt><dd>Python / PyTorch / TransformerLens / Vision Transformer / CLIP</dd>
-        <dt>現在の段階</dt><dd>関連研究の調査、既存手法の実装・検証、研究課題の具体化</dd>
-      </dl>
       <h4>研究の背景・着想</h4>
       <p>Vision Transformer（ViT）は高い画像認識性能を持つ一方、その内部でどのような情報が処理されているのかを人が理解することは容易ではありません。特に医療や製造など、判断の妥当性が重要な分野では、予測結果に加えて判断の仕組みを理解することが重要だと考えています。</p>
       <p>自然言語処理では、モデルの内部計算を調べて振る舞いを説明する機械論的解釈可能性（Mechanistic Interpretability）の研究が進んでいます。ViTも同じTransformerを基盤としているものの、言語モデルは単語のまとまり、ViTは画像を分割した小領域を扱い、学習目的も異なります。そこで、この違いに着目しながら既存の分析手法を画像認識に応用する方法を検討しています。</p>
@@ -149,16 +132,16 @@
       </ul>
       <h4>今後の方向性</h4>
       <p>現在は、内部表現を解釈しやすい特徴の組み合わせに分解するSparse Autoencoder（SAE）や、層をまたぐ特徴間の影響を調べる手法などの先行研究を調査しています。各手法で明らかにできることと限界を整理し、画像と自然言語の違いを踏まえた分析方法を検討・実装し、既存手法との比較を通じて評価する予定です。</p>
-      <p class="tech">研究は進行中であり、上記は現在までの調査・実装・検証と研究課題です。独自の提案手法や最終的な実験成果はまだ確定していません。</p>
     </article>
   </section>
   <section id="skills" class="section" aria-labelledby="skills-title">
     <div class="section-heading"><span class="eyebrow">03 / SKILLS</span><h2 id="skills-title">スキル・資格</h2></div>
+    <h3 class="qualification-title">スキル</h3>
     <dl class="skill-list">
-      <dt>Python / PyTorch</dt><dd>画像分類モデルの学習・評価・分析、研究手法の実装</dd>
-      <dt>JavaScript / JSON</dt><dd>Minecraft Bedrock Script APIを用いたゲーム制作</dd>
-      <dt>Git / GitHub</dt><dd>ゲーム制作のソースコード管理</dd>
-      <dt>生成AI</dt><dd>実装案の検討、画像・3Dモデル・アニメーション生成、チーム開発への活用</dd>
+      <dt>プログラミング言語</dt><dd>Python / JavaScript / C / Java / MATLAB / SQL</dd>
+      <dt>Pythonライブラリ（AI・データ分析）</dt><dd>PyTorch / TensorFlow / Keras / scikit-learn / TransformerLens / OpenCV / NumPy / Matplotlib</dd>
+      <dt>知識のあるAIモデル・アーキテクチャ</dt><dd>CNN / ResNet / Transformer / Vision Transformer（ViT） / GPT / CLIP / Autoencoder</dd>
+      <dt>開発ツール</dt><dd>Git / GitHub</dd>
     </dl>
     <h3 class="qualification-title">資格</h3>
     <ul class="qualifications"><li>JDLA E資格（2026年2月取得）</li><li>TOEIC L&amp;R 815点</li></ul>
