@@ -7,6 +7,17 @@
 <title>小林 直樹 | ポートフォリオ</title>
 <meta name="description" content="小林直樹のポートフォリオ。AI研究、ゲーム制作、技術経験を紹介します。">
 <link rel="stylesheet" href="style.css">
+<style>
+#image-viewer:not([open]){display:none}
+#image-viewer{margin:auto;padding:12px;border:0;border-radius:10px;background:#151719;color:white;width:max-content;max-width:94vw;max-height:94vh;overflow:auto;box-shadow:0 8px 40px #0005}
+#image-viewer::backdrop{background:rgba(0,0,0,.78)}
+#image-viewer .viewer-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+#image-viewer button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #888;border-radius:50%;background:#fff;color:#222;font-size:30px;line-height:1;cursor:pointer}
+#image-viewer button:focus-visible{outline:3px solid #69c5ff;outline-offset:3px}
+#image-viewer img{display:block;width:auto;max-width:100%;max-height:calc(94vh - 80px);object-fit:contain;border:0;border-radius:0;margin:auto}
+.gallery a,.models a{cursor:zoom-in}
+body:has(#image-viewer[open]){overflow:hidden}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -69,21 +80,21 @@
         <dt>担当</dt><dd>企画提案、主にプログラミングと実装</dd>
         <dt>使用技術</dt><dd>Minecraft Bedrock Script API / JavaScript / JSON / Blockbench</dd>
       </dl>
-      <p>複数人でコースを周回して順位を競うゲームです。アイテムで相手を妨害したり自分を強化したりしながらゴールを目指します。</p>
+      <p>アルバイト先のプログラミング教室で、小学生の生徒が楽しく遊べるように制作したレースゲームです。複数人でコースを周回し、アイテムで相手を妨害したり自分を強化したりしながら順位を競います。</p>
       <div class="gallery two">
         <figure><a href="race-outdoor.webp"><img src="race-outdoor.webp" alt="屋外コースでアイテムを使うレース中の画面" loading="lazy"></a></figure>
         <figure><a href="race-indoor.webp"><img src="race-indoor.webp" alt="屋内コースで複数のプレイヤーが競う画面" loading="lazy"></a></figure>
       </div>
-      <h4>制作の目的</h4>
-      <p>教室の生徒にプログラミングで楽しいゲームを作れることを実感してほしいと考え、ゲーム制作を提案しました。</p>
-      <h4>開発・改善した内容</h4>
+      <h4>ゲーム設計の工夫</h4>
+      <p>小学生の低学年と高学年、Minecraftに慣れている生徒とそうでない生徒の間では、ゲーム内容の理解や操作の習熟度に差があります。そこで、ルールを分かりやすくし、基本的な移動とクリックで遊べるよう操作を単純化しました。また、操作の得意不得意だけで勝敗が決まらないよう、アイテムによる逆転の機会を取り入れています。</p>
+      <p>実際に生徒と一緒に遊び、プレイ中の反応や直接聞いた感想を基に、ゲーム性や操作方法を見直しました。試作、テストプレイ、改善のサイクルを繰り返し、幅広い生徒が一緒に楽しめるゲームに仕上げました。</p>
+      <h4>プログラム・実装の工夫</h4>
       <ul>
-        <li>参加受付、周回、順位、進行管理などのゲームロジックを実装。</li>
-        <li>操作を単純化し、操作経験による差がつきにくいようアイテムによる逆転の仕組みを取り入れた。</li>
-        <li>生成AIで実装案を検討し、公式リファレンスと照合してテストプレイで動作を確認。</li>
+        <li><strong>追従する妨害アイテム：</strong>コース上のルート座標をあらかじめ記録しておき、順番に次の座標へ移動させることで、曲がりくねったコースに沿って進むように実装しました。対象のプレイヤーに一定距離まで接近すると、移動先をプレイヤーの位置に切り替えて追従します。</li>
+        <li><strong>周回判定：</strong>コースにチェックポイントを配置し、プレイヤーが通過した地点を管理することで、正しくコースを周回したことを判定する仕組みを実装しました。</li>
+        <li><strong>オリジナルアイテム：</strong>Minecraftの世界観に合わせた独自の妨害・強化アイテムを作成しました。JSONによるアイテム定義やBlockbenchでのモデル制作、Script APIによる使用時の処理を組み合わせて実装しています。</li>
+        <li><strong>レース進行の管理：</strong>複数人の参加受付からレース開始、周回数や順位の管理、ゴール判定まで、一連のゲーム進行を制御する仕組みを実装しました。</li>
       </ul>
-      <h4>成果</h4>
-      <p>生徒と一緒に遊び反応や感想を基に改善を重ねた結果、ゲームの仕組みへの質問や自ら課題に取り組む姿が増えました。</p>
       <p class="links"><a href="https://github.com/blue0302jp/minecraft-bedrock-minigame">ソースコード（GitHub） ↗</a><a href="https://drive.google.com/drive/folders/1C-vF9JLkBv2B_x8W0t34biOJ1zCfpkS8?usp=drive_link">プレイ動画（Google Drive） ↗</a></p>
     </article>
   </section>
@@ -139,8 +150,11 @@
     <h3 class="qualification-title">スキル</h3>
     <dl class="skill-list">
       <dt>プログラミング言語</dt><dd>Python / JavaScript / C / Java / MATLAB / SQL</dd>
-      <dt>Pythonライブラリ（AI・データ分析）</dt><dd>PyTorch / TensorFlow / Keras / scikit-learn / TransformerLens / OpenCV / NumPy / Matplotlib</dd>
-      <dt>知識のあるAIモデル・アーキテクチャ</dt><dd>CNN / ResNet / Transformer / Vision Transformer（ViT） / GPT / CLIP / Autoencoder</dd>
+      <dt>Pythonライブラリ（AI・機械学習）</dt><dd>PyTorch / torchvision / TensorFlow / Keras / scikit-learn / timm</dd>
+      <dt>Pythonライブラリ（画像処理・データ分析）</dt><dd>OpenCV / Pillow / NumPy / pandas / Matplotlib</dd>
+      <dt>知識のあるAIモデル・アーキテクチャ</dt><dd>CNN / ResNet / Transformer / Vision Transformer（ViT） / GPT / CLIP</dd>
+      <dt>説明可能AI・モデル解釈</dt><dd>Grad-CAM / Grad-CAM++</dd>
+      <dt>機械論的解釈可能性（MI）</dt><dd>Activation Patching / Logit Lens / SemanticLens<br>Sparse Autoencoder（SAE）の調査</dd>
       <dt>開発ツール</dt><dd>Git / GitHub</dd>
     </dl>
     <h3 class="qualification-title">資格</h3>
@@ -148,5 +162,38 @@
   </section>
 </main>
 <footer class="shell footer"><small>Naoki Kobayashi</small><a href="#top">ページ上部へ ↑</a></footer>
+<dialog id="image-viewer" aria-label="画像の拡大表示">
+  <div class="viewer-bar"><button type="button" id="viewer-close" aria-label="拡大画像を閉じる" autofocus>×</button></div>
+  <img id="viewer-image" alt="">
+</dialog>
+<script>
+(() => {
+  const viewer = document.getElementById('image-viewer');
+  const image = document.getElementById('viewer-image');
+  const closeButton = document.getElementById('viewer-close');
+  let trigger = null;
+  document.querySelectorAll('.gallery a, .models a').forEach(link => {
+    const thumbnail = link.querySelector('img');
+    if (!thumbnail) return;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof viewer.showModal !== 'function') return;
+      event.preventDefault();
+      trigger = link;
+      image.src = link.href;
+      image.alt = thumbnail.alt;
+      viewer.showModal();
+    });
+  });
+  closeButton.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    image.removeAttribute('src');
+    if (trigger) trigger.focus({preventScroll:true});
+    trigger = null;
+  });
+})();
+</script>
 </body>
 </html>
